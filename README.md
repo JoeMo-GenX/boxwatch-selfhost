@@ -8,6 +8,13 @@ checks, cron job checks, alerts, TV dashboards and public status pages.
 Prefer not to run it yourself? The hosted version is at [boxwatch.app](https://boxwatch.app). If you want to see
 other apps we have built, please check out [kovertstudio.com](https://kovertstudio.com).
 
+## iPhone and iPad app
+
+[**BoxWatch on the App Store**](https://apps.apple.com/us/app/boxwatch-server-monitor/id6784485506) is a free
+companion app that you can use with your own self-hosted server or with [boxwatch.app](https://boxwatch.app).
+Connecting to your own server needs version 1.1 or later and an `https://` address. See the
+[setup steps](docs/GUIDE.md#the-iphone-app).
+
 ## What you need
 
 - A Linux server with Docker and the Compose plugin
