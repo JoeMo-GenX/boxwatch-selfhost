@@ -194,6 +194,17 @@ git pull
 docker compose up -d --build
 ```
 
+## The iPhone app
+
+The BoxWatch app (version 1.1 or later) can connect to your own server.
+
+1. Your server must be reachable over `https://`. The app does not connect over plain `http://`.
+2. In the web dashboard, open **Settings** and copy your API key.
+3. In the app, tap **Use my own server**, enter your server address, paste the key and sign in.
+
+Push notifications are sent from your server through Expo's push service, so it needs internet
+access. No Apple developer keys are needed.
+
 ## Troubleshooting
 
 | Problem | Try |
