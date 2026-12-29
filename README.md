@@ -5,7 +5,8 @@ checks, cron job checks, alerts, TV dashboards and public status pages.
 
 ![Dashboard](docs/screenshots/overview.png)
 
-Prefer not to run it yourself? The hosted version is at [boxwatch.app](https://boxwatch.app).
+Prefer not to run it yourself? The hosted version is at [boxwatch.app](https://boxwatch.app). If you want to see
+other apps we have built, please check out [kovertstudio.com](https://kovertstudio.com).
 
 ## What you need
 
