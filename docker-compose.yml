@@ -1,0 +1,70 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: boxwatch
+      MYSQL_USER: boxwatch
+      MYSQL_PASSWORD: ${DB_PASSWORD:?run ./setup.sh first}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?run ./setup.sh first}
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_URL: ${APP_URL:?run ./setup.sh first}
+      CORS_ORIGINS: ${APP_URL}
+      DB_HOST: db
+      DB_ALLOW_PUBLIC_KEY_RETRIEVAL: "true"
+      DB_NAME: boxwatch
+      DB_USER: boxwatch
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?run ./setup.sh first}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-30d}
+      KEY_ENC_SECRET: ${KEY_ENC_SECRET:?run ./setup.sh first}
+      ALLOW_SIGNUPS: ${ALLOW_SIGNUPS:-false}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    depends_on:
+      - api
+
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - api
+      - web
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  db-data:
+  caddy-data:
+  caddy-config:

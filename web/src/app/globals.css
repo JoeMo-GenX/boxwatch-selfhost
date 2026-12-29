@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Dark theme (default) */
+  html.dark {
+    --bg-primary: theme('colors.slate.950');
+    --bg-secondary: theme('colors.slate.900');
+    --bg-card: rgba(15, 23, 42, 0.6);
+    --text-primary: theme('colors.slate.100');
+    --text-secondary: theme('colors.slate.400');
+    --text-muted: theme('colors.slate.500');
+    --border-color: rgba(51, 65, 85, 0.5);
+    --accent-cyan: theme('colors.cyan.400');
+    --accent-emerald: theme('colors.emerald.400');
+  }
+
+  /* Light theme */
+  html.light {
+    --bg-primary: theme('colors.slate.50');
+    --bg-secondary: theme('colors.white');
+    --bg-card: rgba(255, 255, 255, 0.8);
+    --text-primary: theme('colors.slate.900');
+    --text-secondary: theme('colors.slate.600');
+    --text-muted: theme('colors.slate.500');
+    --border-color: rgba(203, 213, 225, 0.8);
+    --accent-cyan: theme('colors.cyan.600');
+    --accent-emerald: theme('colors.emerald.600');
+  }
+
+  body {
+    @apply antialiased transition-colors duration-300;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  html.dark body {
+    @apply bg-slate-950 text-slate-100;
+  }
+
+  html.light body {
+    @apply bg-slate-50 text-slate-900;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  html.dark ::-webkit-scrollbar-track {
+    @apply bg-slate-900;
+  }
+
+  html.light ::-webkit-scrollbar-track {
+    @apply bg-slate-100;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full;
+  }
+
+  html.light ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-500;
+  }
+}
+
+@layer components {
+  /* Theme-aware cards */
+  .card {
+    @apply rounded-xl backdrop-blur transition-all duration-300;
+  }
+
+  html.dark .card {
+    @apply bg-slate-900/60 border border-slate-700/50;
+  }
+
+  html.light .card {
+    @apply bg-white/80 border border-slate-200 shadow-lg;
+  }
+
+  /* Theme-aware text */
+  .text-primary {
+    @apply transition-colors;
+  }
+
+  html.dark .text-primary {
+    @apply text-slate-100;
+  }
+
+  html.light .text-primary {
+    @apply text-slate-900;
+  }
+
+  .text-secondary {
+    @apply transition-colors;
+  }
+
+  html.dark .text-secondary {
+    @apply text-slate-400;
+  }
+
+  html.light .text-secondary {
+    @apply text-slate-600;
+  }
+
+  /* Glow effects (dark only) */
+  html.dark .glow-cyan {
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.3), 0 0 40px rgba(34, 211, 238, 0.1);
+  }
+
+  html.dark .glow-emerald {
+    box-shadow: 0 0 20px rgba(52, 211, 153, 0.3), 0 0 40px rgba(52, 211, 153, 0.1);
+  }
+
+  /* Light mode shadows */
+  html.light .shadow-soft {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-cyan-500 to-emerald-500 text-white font-semibold rounded-lg;
+    @apply hover:from-cyan-400 hover:to-emerald-400 transition-all;
+    @apply shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40;
+  }
+
+  html.light .btn-primary {
+    @apply text-white;
+  }
+
+  html.dark .btn-primary {
+    @apply text-slate-950;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-lg transition-all;
+  }
+
+  html.dark .btn-secondary {
+    @apply border border-slate-700 text-slate-300 hover:bg-slate-800/50 hover:border-slate-600;
+  }
+
+  html.light .btn-secondary {
+    @apply border border-slate-300 text-slate-700 hover:bg-slate-100 hover:border-slate-400;
+  }
+
+  /* Input styles */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg transition-all;
+    @apply focus:outline-none focus:ring-2 focus:ring-cyan-500/50;
+  }
+
+  html.dark .input-field {
+    @apply bg-slate-900/80 border border-slate-700/50 text-slate-100 placeholder-slate-500;
+  }
+
+  html.light .input-field {
+    @apply bg-white border border-slate-300 text-slate-900 placeholder-slate-400;
+  }
+
+  /* Nav styles */
+  .nav-link {
+    @apply text-sm transition-colors;
+  }
+
+  html.dark .nav-link {
+    @apply text-slate-400 hover:text-slate-200;
+  }
+
+  html.light .nav-link {
+    @apply text-slate-600 hover:text-slate-900;
+  }
+}
+
+@layer utilities {
+  /* Grid background pattern */
+  html.dark .bg-grid {
+    background-image: 
+      linear-gradient(rgba(51, 65, 85, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(51, 65, 85, 0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  html.light .bg-grid {
+    background-image: 
+      linear-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Fade in animation */
+  .fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}

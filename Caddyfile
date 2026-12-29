@@ -1,0 +1,13 @@
+{$SITE_ADDRESS::80} {
+	encode gzip
+	handle_path /api/* {
+		reverse_proxy api:3001
+	}
+	@agent_scripts path /install.sh /install /agent.sh /uninstall.sh
+	handle @agent_scripts {
+		reverse_proxy api:3001
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+backups/
+*.sql
+!db/schema.sql
+*.sql.gz
+*.pem
+*.key
+*.p8
+*.bak*
+.DS_Store
+*conflicted copy*
